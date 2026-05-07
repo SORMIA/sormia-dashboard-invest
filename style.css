@@ -1,129 +1,66 @@
-/* DESIGN SYSTEM SORMIA */
 :root {
-  --accent:       #891FDC;
-  --accent-deep:  #59136C;
+  --accent: #891FDC;
+  --accent-deep: #59136C;
   --accent-light: #F3E8FF;
-  --accent-border: rgba(137,31,220,0.15);
-  --bg:           #FAFAFA;
-  --surface:      #FFFFFF;
-  --border:       #E8E8EC;
+  --bg: #FAFAFA;
+  --surface: #FFFFFF;
+  --border: #E8E8EC;
   --text-primary: #0A0A0A;
   --text-secondary: #6B6B7B;
-  --text-muted:   #A0A0B0;
-  --success:      #10B981;
-  --danger:       #EF4444;
+  --success: #10B981;
+  --danger: #EF4444;
 }
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
   background: var(--bg);
   font-family: 'DM Sans', sans-serif;
   color: var(--text-primary);
-  line-height: 1.5;
+  margin: 0;
 }
 
-h1, h2, h3, .logo-text, .display-title {
-  font-family: 'DM Serif Display', serif;
-}
-
-/* TOPBAR */
 .topbar {
   background: var(--surface);
   border-bottom: 1px solid var(--border);
-  height: 64px;
-  padding: 0 40px;
+  padding: 12px 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  position: sticky;
-  top: 0;
-  z-index: 100;
 }
 
-.logo-wrapper { display: flex; align-items: center; gap: 12px; }
-.logo-text { font-size: 20px; letter-spacing: 0.05em; }
+.logo-text { font-family: 'DM Serif Display', serif; font-size: 18px; letter-spacing: 0.05em; }
 
-/* LAYOUT */
-#app-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 40px 20px;
-}
-
-.content-header { margin-bottom: 32px; }
-.display-title { font-size: 36px; margin-bottom: 4px; }
-
-/* COMPONENTS */
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 24px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
-  margin-bottom: 24px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.04);
 }
 
-.card-accent {
-  background: var(--accent-light);
-  border: 1px solid var(--accent-border);
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 20px;
+  transition: transform 0.2s;
 }
 
-.section-label {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-.section-label::after { content:''; flex:1; height:1px; background:var(--border); }
+.kpi:hover { transform: translateY(-2px); border-color: var(--accent); }
 
-/* BUTTONS & TABS */
-.btn-primary {
-  background: var(--accent);
-  color: white;
-  border: none;
-  border-radius: 10px;
-  padding: 10px 20px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(137,31,220,0.32); }
+.lbl { font-size: 10px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.1em; display: block; margin-bottom: 8px; }
 
-.tab-nav { display: flex; gap: 8px; margin-bottom: 32px; background: #EEE; padding: 4px; border-radius: 12px; width: fit-content; }
-.tab-btn {
-  padding: 8px 20px;
-  border: none;
-  background: transparent;
-  border-radius: 8px;
-  font-weight: 500;
-  color: var(--text-secondary);
-  cursor: pointer;
-}
-.tab-btn.active { background: var(--surface); color: var(--accent); box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.fi { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; font-weight: 600; background: #FDFDFD; }
 
-/* INPUTS */
-.field-group { margin-bottom: 16px; }
-.label-ui { display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
-.input-ui {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font-family: inherit;
-  font-weight: 500;
-  outline: none;
-}
-.input-ui:focus { border-color: var(--accent); }
+.fi:focus { border-color: var(--accent); outline: none; background: #fff; }
 
-/* UTILS */
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.flex-between { display: flex; justify-content: space-between; align-items: center; }
-.kpi-val { font-size: 32px; font-weight: 600; font-family: 'DM Serif Display'; }
+.tab-btn { padding: 10px 20px; font-weight: 600; border: none; border-radius: 8px; cursor: pointer; transition: 0.2s; }
+.tab-on { background: var(--accent); color: #fff; }
+.tab-off { background: transparent; color: var(--text-secondary); }
+
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+/* Nouveau style pour le comparatif de loyer */
+.projection-box { background: var(--accent-light); border: 1px solid var(--accent-border); border-radius: 12px; padding: 20px; margin-top: 20px; }
+
+@media(max-width:768px){ .g4{grid-template-columns: 1fr 1fr} .g2{grid-template-columns: 1fr} }
