@@ -1,4 +1,4 @@
-# SORMIA — Dashboard Investissement Immobilier v3
+# SORMIA — Dashboard Investissement Immobilier
 
 Simulateur interactif d'analyse patrimoniale haute performance. Une interface premium conçue pour modéliser, comparer et projeter vos investissements locatifs.
 
